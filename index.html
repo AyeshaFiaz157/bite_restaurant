@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Bite Restaurant | Online Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brandMain">QUICK BITE</span>
+            <span class="brandSub">Restaurant</span>
+        </div>
+        <p class="timing">Open daily from 12 pm to 1 am</p>
+    </nav>
+
+    <div class="banner">
+        <h1>Order Your Meal</h1>
+        <p>Fill in your details, build your meal and review the bill before you confirm.</p>
+    </div>
+
+    <main class="wrapper">
+
+        <!-- STEP 1: customer details (Part A) -->
+        <section class="panel" id="detailsPanel">
+            <div class="panelTitle">
+                <span class="stepNo">1</span>
+                <h2>Customer Details</h2>
+            </div>
+
+            <form id="detailsForm" novalidate>
+                <div class="formGrid">
+                    <div class="inputGroup">
+                        <label for="customerName">Customer Name <span class="req">*</span></label>
+                        <input type="text" id="customerName" placeholder="Ahmed Ali" autocomplete="name">
+                        <span class="msg" id="nameMsg"></span>
+                    </div>
+
+                    <div class="inputGroup">
+                        <label for="phoneNo">Contact Number <span class="req">*</span></label>
+                        <input type="tel" id="phoneNo" placeholder="03001234567" maxlength="11" inputmode="numeric">
+                        <span class="msg" id="phoneMsg"></span>
+                    </div>
+
+                    <div class="inputGroup">
+                        <label for="orderType">Order Type <span class="req">*</span></label>
+                        <select id="orderType">
+                            <option value="">Choose order type</option>
+                            <option value="Dine In">Dine In</option>
+                            <option value="Takeaway">Takeaway</option>
+                            <option value="Home Delivery">Home Delivery</option>
+                        </select>
+                        <span class="msg" id="typeMsg"></span>
+                    </div>
+
+                    <!-- only shown for Home Delivery -->
+                    <div class="inputGroup wide hidden" id="addressGroup">
+                        <label for="address">Delivery Address <span class="req">*</span></label>
+                        <textarea id="address" rows="2" placeholder="House number, street and area"></textarea>
+                        <span class="msg" id="addressMsg"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="button solid">Start Order</button>
+            </form>
+
+            <!-- shown after Start Order instead of the form -->
+            <div class="customerStrip hidden" id="customerStrip">
+                <div class="stripInfo" id="stripInfo"></div>
+                <button type="button" class="button outline small" id="editDetailsBtn">Edit Details</button>
+            </div>
+        </section>
+
+        <!-- STEP 2: menu and tray (Part B and C) -->
+        <section class="orderLayout hidden" id="orderLayout">
+
+            <div class="panel menuPanel">
+                <div class="panelTitle">
+                    <span class="stepNo">2</span>
+                    <h2>Build Your Meal</h2>
+                </div>
+                <p class="hint">Pick one option in every category. Prices are in PKR for one meal.</p>
+
+                <!-- category cards are created in script.js -->
+                <div class="menuGrid" id="menuGrid"></div>
+            </div>
+
+            <aside class="panel tray">
+                <h3>Your Tray</h3>
+
+                <ul class="trayList" id="trayList"></ul>
+
+                <div class="mealsBox">
+                    <label for="mealQty">Number of Meals</label>
+                    <input type="number" id="mealQty" min="1" max="10" value="1">
+                </div>
+                <span class="msg" id="mealMsg"></span>
+
+                <div class="subtotalBox">
+                    <span>Live Subtotal</span>
+                    <strong id="subtotalText">Rs. 0</strong>
+                </div>
+                <p class="offerNote" id="offerNote"></p>
+
+                <p class="msg block" id="orderMsg"></p>
+
+                <button type="button" class="button solid full" id="placeOrderBtn">Place Order</button>
+                <button type="button" class="button outline full" id="resetBtn">Reset</button>
+            </aside>
+        </section>
+
+    </main>
+
+    <!-- STEP 3: order review modal (Part D) -->
+    <div class="modalLayer hidden" id="reviewModal">
+        <div class="receipt" role="dialog" aria-labelledby="receiptTitle">
+            <div class="receiptTop">
+                <h3 id="receiptTitle">Order Summary</h3>
+                <button type="button" class="crossBtn" id="crossBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <!-- filled by script.js -->
+            <div class="receiptBody" id="receiptBody"></div>
+
+            <div class="receiptActions">
+                <button type="button" class="button outline" id="modifyBtn">Modify Order</button>
+                <button type="button" class="button solid" id="confirmBtn">Confirm Order</button>
+                <button type="button" class="button solid hidden" id="newOrderBtn">Start New Order</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="siteFooter">
+        Quick Bite Restaurant &copy; 2026
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
